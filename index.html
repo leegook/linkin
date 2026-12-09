@@ -50,7 +50,7 @@
         }
 
         .profile-name {
-            font-size: 1.4rem;
+            font-size: 1.05rem;
             font-weight: 700;
             margin-bottom: 8px;
             letter-spacing: -0.01em;
@@ -58,17 +58,18 @@
         }
 
         .profile-bio {
-            font-size: 0.92rem;
+            font-size: 1.29rem;
             color: #8e94a5;
             margin-bottom: 28px;
             line-height: 1.45;
-            font-weight: 400;
+            font-weight: 700;
         }
 
         /* 링크 버튼 영역 */
         .links-wrapper {
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 16px;
         }
 
@@ -106,6 +107,20 @@
                 box-shadow: 0 8px 25px rgba(0, 175, 240, 0.35);
             }
         }
+
+        /* 하단 사회적 증거 배지 (199K) */
+        .visitor-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #00aff0;
+            background: rgba(0, 175, 240, 0.12);
+            border: 1px solid rgba(0, 175, 240, 0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-top: 24px;
+            letter-spacing: 0.01em;
+        }
     </style>
 </head>
 <body>
@@ -119,10 +134,13 @@
         <div id="ui-name" class="profile-name"></div>
         <div id="ui-bio" class="profile-bio"></div>
 
-        <!-- 링크 목록 -->
+        <!-- 메인 링크 목록 -->
         <div class="links-wrapper">
-            <a id="ui-btn-exclusive" class="link-btn exclusive" href="#" target="_blank" rel="noopener noreferrer">Watch More</a>
+            <a id="ui-btn-one" class="link-btn exclusive" href="#" target="_blank" rel="noopener noreferrer">🔒 Another Side of Me</a>
+            <a id="ui-btn-two" class="link-btn exclusive" href="#" target="_blank" rel="noopener noreferrer">👀 Looking for Fans</a>
         </div>
+
+        <div id="ui-badge" class="visitor-badge"></div>
     </div>
 
     <script>
@@ -130,11 +148,13 @@
         // [수정 영역]
         // ==========================================
         const CONFIG = {
-            profileName: "@leegook",
-            profileBio: "My job is not just dancing content.",
+            profileName: "@LeeGook",
+            visitorStat: "199K visitors last month",
+            profileBio: "why did u think i was shy?",
             
             // 연결 주소
-            targetUrl: "https://onlyfans.com/leegook"
+            websiteOneUrl: "https://onlyfans.com/leegook",
+            websiteTwoUrl: "https://fansly.com/leegook"
         };
 
         // ==========================================
@@ -143,9 +163,10 @@
         document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("ui-name").innerText = CONFIG.profileName;
             document.getElementById("ui-bio").innerText = CONFIG.profileBio;
+            document.getElementById("ui-badge").innerText = CONFIG.visitorStat;
             
-            const exclusiveBtn = document.getElementById("ui-btn-exclusive");
-            exclusiveBtn.href = CONFIG.targetUrl;
+            document.getElementById("ui-btn-one").href = CONFIG.websiteOneUrl;
+            document.getElementById("ui-btn-two").href = CONFIG.websiteTwoUrl;
         });
     </script>
 </body>
